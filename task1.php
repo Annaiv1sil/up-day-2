@@ -3,7 +3,7 @@
 class Fraction {
     private $numerator;
     private $denominator;
-
+//создание дроби, защита от деления на 0
     const DEFAULT_DENOMINATOR = 1;
 
     public function __construct($numerator, $denominator) {
@@ -16,7 +16,7 @@ class Fraction {
             $this->denominator = $denominator;
         }
     }
-
+//дробь а текст
     public function __toString() {
         return $this->numerator . "/" . $this->denominator;
     }
@@ -24,7 +24,7 @@ class Fraction {
     public function toDecimal() {
         return round($this->numerator / $this->denominator, 2);
     }
-
+//ерехватывает попытки прочитать закрытые (private) или несуществующие свойства
     public function __get($name) {
         switch ($name) {
             case "decimal":
